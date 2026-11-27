@@ -14,16 +14,16 @@ class TestSecurityAuditorRunner(unittest.TestCase):
         """Helper to patch all check modules to return controlled results."""
         return check_results
 
-    @patch("auditor.checks.audit_logging.check_audit_logging")
-    @patch("auditor.checks.file_permissions.check_file_permissions")
-    @patch("auditor.checks.services.check_services")
-    @patch("auditor.checks.selinux.check_selinux")
-    @patch("auditor.checks.firewall.check_firewall")
-    @patch("auditor.checks.sudo.check_sudo_security")
-    @patch("auditor.checks.password.check_password_policy")
-    @patch("auditor.checks.users.check_user_management")
-    @patch("auditor.checks.ssh.check_ssh_security")
-    @patch("auditor.utils.os_info.get_os_info")
+    @patch("auditor.runner.check_audit_logging")
+    @patch("auditor.runner.check_file_permissions")
+    @patch("auditor.runner.check_services")
+    @patch("auditor.runner.check_selinux")
+    @patch("auditor.runner.check_firewall")
+    @patch("auditor.runner.check_sudo_security")
+    @patch("auditor.runner.check_password_policy")
+    @patch("auditor.runner.check_user_management")
+    @patch("auditor.runner.check_ssh_security")
+    @patch("auditor.runner.get_os_info")
     def test_runner_collects_all_check_results(
         self,
         mock_os,
@@ -61,16 +61,16 @@ class TestSecurityAuditorRunner(unittest.TestCase):
         self.assertEqual(summary["passed"], 8)
         self.assertEqual(summary["failed"], 1)
 
-    @patch("auditor.checks.audit_logging.check_audit_logging")
-    @patch("auditor.checks.file_permissions.check_file_permissions")
-    @patch("auditor.checks.services.check_services")
-    @patch("auditor.checks.selinux.check_selinux")
-    @patch("auditor.checks.firewall.check_firewall")
-    @patch("auditor.checks.sudo.check_sudo_security")
-    @patch("auditor.checks.password.check_password_policy")
-    @patch("auditor.checks.users.check_user_management")
-    @patch("auditor.checks.ssh.check_ssh_security")
-    @patch("auditor.utils.os_info.get_os_info")
+    @patch("auditor.runner.check_audit_logging")
+    @patch("auditor.runner.check_file_permissions")
+    @patch("auditor.runner.check_services")
+    @patch("auditor.runner.check_selinux")
+    @patch("auditor.runner.check_firewall")
+    @patch("auditor.runner.check_sudo_security")
+    @patch("auditor.runner.check_password_policy")
+    @patch("auditor.runner.check_user_management")
+    @patch("auditor.runner.check_ssh_security")
+    @patch("auditor.runner.get_os_info")
     def test_runner_handles_check_exceptions(
         self, mock_os,
         mock_ssh, mock_users, mock_pwd, mock_sudo,
@@ -86,7 +86,7 @@ class TestSecurityAuditorRunner(unittest.TestCase):
         def raise_exc(_):
             raise RuntimeError("simulated check failure")
 
-        mock_ssh.side_effect   = raise_exc
+        mock_ssh.side_effect    = raise_exc
         mock_users.return_value = []
         mock_pwd.return_value   = []
         mock_sudo.return_value  = []
