@@ -1,0 +1,52 @@
+# ============================================================
+# Linux Security Baseline Auditor – Default Security Policy
+# ============================================================
+#
+# Edit the values below to customise the security thresholds
+# for your organisation's policy requirements.
+#
+# Pass this file with:  sudo python audit.py -c config/default_policy.yaml
+# ============================================================
+
+# ── SSH Policy ──────────────────────────────────────────────
+ssh_config_path: /etc/ssh/sshd_config
+ssh_max_auth_tries: 4          # CIS 5.2.6 – max failed authentication attempts
+
+# ── Password Policy ─────────────────────────────────────────
+password_max_days: 90          # CIS 5.4.1.1 – max days before password must change
+password_min_days: 7           # CIS 5.4.1.2 – min days before password can be changed
+password_warn_days: 7          # CIS 5.4.1.4 – days before expiry to warn user
+password_min_length: 12        # CIS 5.3.1  – minimum password length
+
+# ── Account Policy ──────────────────────────────────────────
+inactive_account_days: 30      # CIS 5.4.1.4 – lock accounts inactive for this many days
+
+# ── File Scan Settings ──────────────────────────────────────
+file_scan_path: /              # Root path for world-writable file search
+
+# Allow list – these SUID binaries are considered safe (append as needed)
+allowed_suid_binaries:
+  - /usr/bin/sudo
+  - /usr/bin/su
+  - /usr/bin/passwd
+  - /usr/bin/newgrp
+  - /usr/bin/chsh
+  - /usr/bin/chfn
+  - /usr/bin/gpasswd
+  - /usr/bin/mount
+  - /usr/bin/umount
+  - /usr/bin/pkexec
+  - /bin/ping
+  - /bin/ping6
+  - /usr/sbin/pam_timestamp_check
+  - /usr/sbin/unix_chkpwd
+  - /usr/lib/openssh/ssh-keysign
+  - /usr/lib/dbus-1.0/dbus-daemon-launch-helper
+
+# ── Service Allow List ──────────────────────────────────────
+# Services listed here are skipped in the risky-service check
+# (use if your server intentionally runs certain services)
+allowed_services: []
+  # - postfix     # uncomment if this is a mail server
+  # - named       # uncomment if this is a DNS server
+  # - cups        # uncomment if this is a print server

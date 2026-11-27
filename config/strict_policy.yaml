@@ -1,0 +1,31 @@
+# ============================================================
+# Strict Security Policy – CIS Level 2 inspired
+# ============================================================
+# Use this policy for high-security / production servers.
+# Pass this file with:  sudo python audit.py -c config/strict_policy.yaml
+# ============================================================
+
+# ── SSH Policy ──────────────────────────────────────────────
+ssh_config_path: /etc/ssh/sshd_config
+ssh_max_auth_tries: 3          # Stricter than default (3 vs 4)
+
+# ── Password Policy ─────────────────────────────────────────
+password_max_days: 60          # More frequent password rotation
+password_min_days: 1
+password_warn_days: 14         # Longer warning window
+password_min_length: 14        # Longer minimum password
+
+# ── Account Policy ──────────────────────────────────────────
+inactive_account_days: 15      # Shorter inactivity threshold
+
+# ── File Scan Settings ──────────────────────────────────────
+file_scan_path: /
+
+allowed_suid_binaries:
+  - /usr/bin/sudo
+  - /usr/bin/passwd
+  - /usr/bin/su
+  - /bin/ping
+
+# ── Service Allow List ──────────────────────────────────────
+allowed_services: []
